@@ -617,6 +617,21 @@ footer {
 #warning-continue:hover {
   background: #ddd;
 }
+.share-button {
+  background: #ffffff;
+  color: #111111;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.share-button:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+}
 </style>
 </head>
 
@@ -801,6 +816,26 @@ footer {
   </div>
   <div>© 2026 AK Studio</div>
 </footer>
+<div style="text-align:center; padding: 20px;">
+  <button onclick="copierLien()" class="share-button">
+    🔗 Copier le lien du site
+  </button>
+  <p id="copy-message" style="font-size:13px; color:#aaa;"></p>
+</div>
+
+<script>
+function copierLien() {
+  navigator.clipboard.writeText(window.location.href)
+    .then(() => {
+      document.getElementById("copy-message").textContent =
+        "Lien copié ! Partage AK Studio 🚀";
+    })
+    .catch(() => {
+      document.getElementById("copy-message").textContent =
+        "Copie l’adresse du site depuis la barre du navigateur.";
+    });
+}
+</script>
 <div id="download-warning" class="warning-overlay">
   <div class="warning-box">
     <h2>Avant de télécharger</h2>
