@@ -567,6 +567,56 @@ footer {
     padding: 24px 16px;
   }
 }
+.warning-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.warning-overlay.show {
+  display: flex;
+}
+
+.warning-box {
+  background: #171717;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 18px;
+  padding: 28px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.warning-box h2 {
+  margin-bottom: 14px;
+}
+
+.warning-box p {
+  color: #bbb;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+#warning-continue {
+  background: #fff;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#warning-continue:hover {
+  background: #ddd;
+}
 </style>
 </head>
 
@@ -719,6 +769,48 @@ footer {
   </div>
   <div>© 2026 AK Studio</div>
 </footer>
+<div id="download-warning" class="warning-overlay">
+  <div class="warning-box">
+    <h2>Avant de télécharger</h2>
+    <p>
+      Tu vas télécharger une application NumWorks au format .nwa.
+      Vérifie que le fichier provient bien d’AK Studio.
+    </p>
+    <button id="warning-continue">
+      J’ai compris, continuer
+    </button>
+  </div>
+</div>
+<script>
+  const warning = document.getElementById("download-warning");
+  const continueButton = document.getElementById("warning-continue");
 
+  let pendingDownload = null;
+  let allowDownload = false;
+
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest('a.project-link[href$=".nwa"]');
+
+    if (!link) return;
+    if (allowDownload) return;
+
+    event.preventDefault();
+
+    pendingDownload = link;
+    warning.classList.add("show");
+  });
+
+  continueButton.addEventListener("click", function() {
+    if (!pendingDownload) return;
+
+    warning.classList.remove("show");
+
+    allowDownload = true;
+    pendingDownload.click();
+    allowDownload = false;
+
+    pendingDownload = null;
+  });
+</script>
 </body>
 </html>
