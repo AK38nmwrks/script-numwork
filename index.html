@@ -767,6 +767,34 @@ footer {
     </ol>
   </details>
 </article>
+<article class="extra-card">
+  <span class="tag">Nouveau projet</span>
+  <h3>🤖 AK Mini IA</h3>
+  <p>
+    Une petite intelligence artificielle locale
+    qui discute avec toi directement sur NumWorks.
+  </p>
+
+  <button class="small-link" onclick="copierIA()">
+    📋 Copier le script
+  </button>
+
+  <p id="ia-copy-message"></p>
+
+  <details style="margin-top:15px;">
+    <summary style="cursor:pointer; font-weight:600;">
+      Comment l'installer ?
+    </summary>
+
+    <ol style="line-height:1.8; padding-left:20px;">
+      <li>Copie le script avec le bouton.</li>
+      <li>Ouvre Python sur NumWorks.</li>
+      <li>Crée un nouveau script.</li>
+      <li>Colle le code dedans.</li>
+      <li>Enregistre et lance le script.</li>
+    </ol>
+  </details>
+</article>
     <article class="extra-card">
       <span class="tag">Tutoriel</span>
       <h3>📥 Installer un script</h3>
@@ -908,6 +936,22 @@ async function copierExcuse() {
     message.textContent = "Script copié ! Tu peux le coller dans NumWorks.";
   } catch (erreur) {
     message.textContent = "Impossible de copier. Réessaie depuis le site publié.";
+  }
+}
+</script>
+<script>
+async function copierIA() {
+  const message = document.getElementById("ia-copy-message");
+
+  try {
+    const reponse = await fetch("ia.py");
+    const code = await reponse.text();
+
+    await navigator.clipboard.writeText(code);
+
+    message.textContent = "IA copiée ! Colle-la dans Python sur NumWorks.";
+  } catch (erreur) {
+    message.textContent = "La copie a échoué. Réessaie depuis le site publié.";
   }
 }
 </script>
