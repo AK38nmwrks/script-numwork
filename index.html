@@ -740,17 +740,33 @@ footer {
   <div class="extra-grid">
 
     <article class="extra-card">
-      <span class="tag">Petit outil</span>
-      <h3>😂 Générateur d’excuses</h3>
-      <p>
-        Une excuse au hasard pour les devoirs,
-        les contrôles et les galères du quotidien.
-      </p>
-      <a class="small-link" href="excuse.py" download>
-        Télécharger le script →
-      </a>
-    </article>
+  <span class="tag">Petit outil</span>
+  <h3>😂 Générateur d’excuses</h3>
+  <p>
+    50 excuses au hasard pour les devoirs,
+    les contrôles et les galères du quotidien.
+  </p>
 
+  <button class="small-link" onclick="copierExcuse()">
+    📋 Copier le script
+  </button>
+
+  <p id="excuse-copy-message"></p>
+
+  <details style="margin-top:15px;">
+    <summary style="cursor:pointer; font-weight:600;">
+      Comment l'installer sur NumWorks ?
+    </summary>
+
+    <ol style="line-height:1.8; padding-left:20px;">
+      <li>Clique sur « Copier le script ».</li>
+      <li>Ouvre l'éditeur Python NumWorks sur ton ordinateur.</li>
+      <li>Crée un nouveau script.</li>
+      <li>Colle le code dans l'éditeur.</li>
+      <li>Enregistre le script et lance-le.</li>
+    </ol>
+  </details>
+</article>
     <article class="extra-card">
       <span class="tag">Tutoriel</span>
       <h3>📥 Installer un script</h3>
@@ -878,6 +894,22 @@ function copierLien() {
 
     pendingDownload = null;
   });
+</script>
+<script>
+async function copierExcuse() {
+  const message = document.getElementById("excuse-copy-message");
+
+  try {
+    const reponse = await fetch("excuse.py");
+    const code = await reponse.text();
+
+    await navigator.clipboard.writeText(code);
+
+    message.textContent = "Script copié ! Tu peux le coller dans NumWorks.";
+  } catch (erreur) {
+    message.textContent = "Impossible de copier. Réessaie depuis le site publié.";
+  }
+}
 </script>
 </body>
 </html>
