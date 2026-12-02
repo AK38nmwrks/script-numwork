@@ -767,6 +767,38 @@ footer {
     </ol>
   </details>
 </article>
+
+<article class="extra-card">
+  <span class="tag">Petit outil</span>
+  <h3>🖼️ Photo Pixelisée</h3>
+  <p>
+    Une photo transformée en petits pixels
+    colorés, directement sur NumWorks.
+  </p>
+
+  <button class="small-link" onclick="copierPhoto()">
+  📋 Copier le script
+</button>
+
+<p id="photo-copy-message"></p>
+
+  <p id="photo-copy-message"></p>
+
+  <details style="margin-top:15px;">
+    <summary style="cursor:pointer; font-weight:600;">
+      Comment l'installer sur NumWorks ?
+    </summary>
+
+    <ol style="line-height:1.8; padding-left:20px;">
+      <li>Clique sur « Copier le lien du script ».</li>
+      <li>Ouvre l'éditeur Python NumWorks.</li>
+      <li>Crée un nouveau script.</li>
+      <li>Colle le lien dans le navigateur pour voir le code.</li>
+      <li>Copie le code dans ton script NumWorks.</li>
+    </ol>
+  </details>
+</article>
+
 <article class="extra-card">
   <span class="tag">Nouveau projet</span>
   <h3>🤖 AK Mini IA</h3>
@@ -950,6 +982,20 @@ async function copierIA() {
     await navigator.clipboard.writeText(code);
 
     message.textContent = "IA copiée ! Colle-la dans Python sur NumWorks.";
+  } catch (erreur) {
+    message.textContent = "La copie a échoué. Réessaie depuis le site publié.";
+  }
+}
+async function copierPhoto() {
+  const message = document.getElementById("photo-copy-message");
+
+  try {
+    const reponse = await fetch("photo-pixelisee.py");
+    const code = await reponse.text();
+
+    await navigator.clipboard.writeText(code);
+
+    message.textContent = "Photo Pixelisée copiée ! Colle-la dans Python sur NumWorks.";
   } catch (erreur) {
     message.textContent = "La copie a échoué. Réessaie depuis le site publié.";
   }
