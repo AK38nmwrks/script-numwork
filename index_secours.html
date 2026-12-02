@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AK Studio — Projets & NumWorks</title>
+<meta name="description" content="Découvrez les jeux et projets AK Studio pour NumWorks.">
+
+<style>
+:root {
+  --bg: #090909;
+  --panel: #141414;
+  --panel-light: #1b1b1b;
+  --border: #303030;
+  --text: #f4f4f4;
+  --muted: #a4a4a4;
+  --soft: #777;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  max-width: 1540px;
+  margin: 12px auto 0;
+  padding: 14px 28px;
+  border: 1px solid #292929;
+  border-radius: 18px;
+  background: rgba(12, 12, 12, 0.94);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: bold;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -5px;
+  padding-right: 10px;
+}
+
+.brand-divider {
+  height: 28px;
+  width: 1px;
+  background: #555;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav a {
+  color: #bdbdbd;
+  padding: 10px 16px;
+  border-radius: 12px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  color: white;
+  background: #252525;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 440px;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 76px 5.5% 60px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #202020;
+  background:
+    radial-gradient(ellipse at 75% 40%, #242424 0%, transparent 36%),
+    radial-gradient(ellipse at 20% 80%, #151515 0%, transparent 40%),
+    #090909;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 190px;
+  left: -10%;
+  top: 42%;
+  border: 1px solid #252525;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  box-shadow: 0 0 0 35px rgba(255,255,255,0.015);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 610px;
+}
+
+.eyebrow {
+  color: #bdbdbd;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(52px, 8vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -5px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #858585;
+}
+
+.hero-subtitle {
+  font-size: clamp(22px, 3vw, 34px);
+  color: #d1d1d1;
+  margin: 18px 0 12px;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 420px;
+}
+
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 13px 22px;
+  border: 1px solid #777;
+  border-radius: 999px;
+  background: linear-gradient(#292929, #171717);
+  color: white;
+  font-weight: bold;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.primary-link:hover {
+  transform: translateY(-2px);
+  border-color: #aaa;
+}
+
+.calculator {
+  position: absolute;
+  right: 8%;
+  top: 40px;
+  width: 310px;
+  height: 420px;
+  border-radius: 34px;
+  background: linear-gradient(135deg, #454545, #171717 65%);
+  border: 1px solid #555;
+  box-shadow: 0 30px 80px #000;
+  transform: rotate(9deg);
+  padding: 24px;
+  opacity: 0.75;
+}
+
+.calc-label {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.calc-screen {
+  height: 190px;
+  border: 9px solid #202020;
+  border-radius: 12px;
+  background:
+    linear-gradient(160deg, transparent 55%, #303030 56% 59%, transparent 60%),
+    radial-gradient(circle at 75% 25%, #777 0 18px, transparent 19px),
+    #090909;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding-bottom: 18px;
+  color: #888;
+  font-size: 34px;
+  font-weight: bold;
+}
+
+.calc-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.calc-buttons span {
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(#303030, #151515);
+  border: 1px solid #444;
+}
+
+.section {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 44px 3.2%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.section-heading::before {
+  content: "";
+  width: 5px;
+  height: 30px;
+  background: #aaa;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.heading-line {
+  height: 1px;
+  background: #333;
+  flex: 1;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  min-height: 235px;
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(135deg, #191919, #101010);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  border-color: #555;
+}
+
+.project-art {
+  min-height: 235px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 20%, #444 0 20px, transparent 21px),
+    linear-gradient(#171717, #080808);
+  border-right: 1px solid #303030;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixel-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 235px;
+  background-image:
+    radial-gradient(circle, #777 1px, transparent 2px),
+    linear-gradient(transparent 78%, #454545 79% 84%, transparent 85%);
+  background-size: 35px 35px, 100% 100%;
+}
+
+.pixel-robot {
+  position: absolute;
+  left: 44%;
+  bottom: 42px;
+  width: 35px;
+  height: 28px;
+  background: #bbb;
+  border: 4px solid #555;
+  box-shadow: 0 30px 0 -8px #555;
+}
+
+.pixel-robot::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  background: #111;
+  box-shadow: 12px 0 #111;
+}
+
+.pixel-robot::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: -11px;
+  width: 13px;
+  height: 6px;
+  background: #888;
+}
+
+.project-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.tag {
+  display: inline-block;
+  color: #c4c4c4;
+  border: 1px solid #444;
+  background: #252525;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.project-content h3 {
+  font-size: 27px;
+  margin: 12px 0 6px;
+}
+
+.project-content p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 14px;
+  border: 1px solid #454545;
+  border-radius: 999px;
+  color: #eee;
+  background: #101010;
+  font-weight: bold;
+  text-align: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.project-link:hover {
+  background: #252525;
+  border-color: #777;
+}
+
+.project-link.disabled {
+  color: #888;
+  cursor: default;
+}
+
+.math-art {
+  background:
+    radial-gradient(circle at center, #303030, transparent 70%),
+    #111;
+}
+
+.math-symbol {
+  width: 130px;
+  height: 130px;
+  border-radius: 28px;
+  background: #252525;
+  border: 1px solid #444;
+  display: grid;
+  place-items: center;
+  font-size: 62px;
+  color: #aaa;
+  font-weight: bold;
+}
+
+.extra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.extra-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  padding: 28px;
+}
+
+.extra-card h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.extra-card p,
+.extra-card li {
+  color: var(--muted);
+}
+
+.extra-card ol {
+  padding-left: 22px;
+}
+
+.extra-card li {
+  margin: 8px 0;
+}
+
+.small-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #eee;
+  border-bottom: 1px solid #666;
+  padding-bottom: 3px;
+}
+
+footer {
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 28px 3.2%;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.footer-brand {
+  color: #ddd;
+  font-weight: bold;
+}
+
+@media (max-width: 900px) {
+  .calculator {
+    right: -80px;
+    opacity: 0.28;
+  }
+
+  .projects,
+  .extra-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    grid-template-columns: 35% 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    margin: 8px;
+    padding: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 2px;
+  }
+
+  .nav a {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 60px 24px;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  .calculator {
+    right: -140px;
+    top: 70px;
+  }
+
+  .section {
+    padding: 34px 16px;
+  }
+
+  .section-heading h2 {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-art {
+    min-height: 150px;
+  }
+
+  .pixel-scene {
+    min-height: 150px;
+  }
+
+  .project-content {
+    padding: 20px;
+  }
+
+  .project-content h3 {
+    font-size: 23px;
+  }
+
+  footer {
+    flex-direction: column;
+    padding: 24px 16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#accueil">
+    <span class="brand-mark">AK</span>
+    <span class="brand-divider"></span>
+    <span>AK Studio</span>
+  </a>
+
+  <nav class="nav">
+    <a class="active" href="#accueil">⌂ Accueil</a>
+    <a href="#projets">🎮 Projets</a>
+    <a href="#outils">🔧 Outils</a>
+    <a href="#apropos">ⓘ À propos</a>
+  </nav>
+</header>
+
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="eyebrow">Bienvenue sur AK Studio</div>
+    <h1>AK <span>Studio</span></h1>
+    <div class="hero-subtitle">Des projets, simplement.</div>
+    <p class="hero-description">
+      Jeux et outils créés pour NumWorks,
+      et bien plus encore.
+    </p>
+    <a class="primary-link" href="#projets">
+      Découvrir les projets <span>→</span>
+    </a>
+  </div>
+
+  <div class="calculator" aria-hidden="true">
+    <div class="calc-label">NUMWORKS</div>
+    <div class="calc-screen">✦</div>
+    <div class="calc-buttons">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section class="section" id="projets">
+  <div class="section-heading">
+    <h2>Mes projets</h2>
+    <div class="heading-line"></div>
+  </div>
+
+  <div class="projects">
+
+    <article class="project-card">
+      <div class="project-art">
+    <img src="pixel-courier.png" alt="Pixel Courier" style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+      <div class="project-content">
+        <span class="tag">Jeu NumWorks</span>
+        <h3>Pixel Courier</h3>
+        <p>Un jeu d’exploration et de collecte sur NumWorks.</p>
+        <a class="project-link" href="app.nwa" download>
+          ↓ Télécharger le jeu
+        </a>
+      </div>
+    </article>
+    <article class="project-card">
+      <div class="project-art">
+        <div class="pixel-scene">
+          <div class="pixel-robot"></div>
+        </div>
+      </div>
+      <div class="project-content">
+        <span class="tag">Jeu NumWorks</span>
+        <h3>Numcraft</h3>
+        <p>Un jeu de construction et d’exploration sur NumWorks.</p>
+        <a class="project-link" href="Numcraft.nwa" download>
+          ↓ Télécharger le jeu
+        </a>
+      </div>
+    </article>
+
+    <article class="project-card" id="outils">
+      <div class="project-art">
+    <img src="ak-maths.png" alt="AK Maths" style="width:100%; height:100%; object-fit:cover; display:block;">
+</div>
+      <div class="project-content">
+        <span class="tag">Outils mathématiques</span>
+        <h3>Outils Mathématiques</h3>
+        <p>Une collection d’outils utiles pour vos calculs.</p>
+       <a class="project-link" href="ak_maths.py" download>
+    ↓ Télécharger AK Maths
+</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <h2>Autres ressources</h2>
+    <div class="heading-line"></div>
+  </div>
+
+  <div class="extra-grid">
+
+    <article class="extra-card">
+      <span class="tag">Petit outil</span>
+      <h3>😂 Générateur d’excuses</h3>
+      <p>
+        Une excuse au hasard pour les devoirs,
+        les contrôles et les galères du quotidien.
+      </p>
+      <a class="small-link" href="excuse.py" download>
+        Télécharger le script →
+      </a>
+    </article>
+
+    <article class="extra-card">
+      <span class="tag">Tutoriel</span>
+      <h3>📥 Installer un script</h3>
+      
+<p>Tu veux installer un script Python sur ta NumWorks ? Suis ces étapes :</p>
+<ol>
+    <li>Télécharge le fichier Python (.py) depuis AK Studio.</li>
+    <li>Connecte ta NumWorks à ton ordinateur avec un câble USB.</li>
+    <li>Va sur le site NumWorks et ouvre l’espace de ta calculatrice.</li>
+    <li>Ouvre la rubrique Mes scripts.</li>
+    <li>Ajoute ou importe le fichier .py que tu as téléchargé.</li>
+    <li>Envoie le script vers ta calculatrice.</li>
+    <li>Sur ta NumWorks, ouvre l’application Python et lance ton script.</li>
+</ol>
+      <a class="small-link"
+         href="https://www.numworks.com/fr/assistance/graphique/echange-script/"
+         target="_blank" rel="noopener">
+        Voir le tutoriel officiel →
+      </a>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer id="apropos">
+  <div>
+    <span class="footer-brand">AK Studio</span>
+    <span>　|　 Créé avec passion pour NumWorks.</span>
+  </div>
+  <div>© 2026 AK Studio</div>
+</footer>
+
+</body>
+</html>
