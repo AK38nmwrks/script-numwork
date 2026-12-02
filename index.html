@@ -702,7 +702,38 @@ footer {
   color: #aaa;
   font-size: 13px;
 }
+#commandes form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
 
+#commandes label {
+  color: #ddd;
+  text-align: left;
+}
+
+#commandes select,
+#commandes textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #101010;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+
+#commandes textarea {
+  resize: vertical;
+}
+
+#commandes form button {
+  cursor: pointer;
+  margin-top: 8px;
+}
 </style>
 </head>
 
@@ -1044,6 +1075,66 @@ footer {
 </a>
     </article>
 
+  </div>
+</section>
+
+<section id="commandes" class="section">
+  <h2>🎨 Créations personnalisées</h2>
+
+  <p class="section-description">
+    Tu as une idée de jeu ou de script NumWorks ?
+    AK Studio peut la réaliser !
+  </p>
+
+  <div class="shop-grid">
+
+    <article class="shop-card">
+      <div class="shop-icon">🐍</div>
+      <h3>Script Python</h3>
+      <p>Calculateur, outil scolaire ou programme personnalisé.</p>
+    </article>
+
+    <article class="shop-card">
+      <div class="shop-icon">🎮</div>
+      <h3>Mini-jeu</h3>
+      <p>Un jeu imaginé selon tes idées.</p>
+    </article>
+
+    <article class="shop-card">
+      <div class="shop-icon">🎨</div>
+      <h3>Personnalisation</h3>
+      <p>Modification ou personnalisation d'un projet.</p>
+    </article>
+
+  </div>
+
+  <div class="shop-card" style="max-width: 600px; margin: 30px auto;">
+    <h3>Demander une création</h3>
+    <p>À partir de 2 € selon la demande.</p>
+
+    <form action="mailto:noevanalligner@yahoo.com"
+          method="post" enctype="text/plain">
+
+      <label for="type-creation">Type de création</label>
+      <select id="type-creation" name="Type de création" required>
+        <option value="">Choisir...</option>
+        <option>Script Python</option>
+        <option>Mini-jeu NumWorks</option>
+        <option>Personnalisation</option>
+        <option>Autre demande</option>
+      </select>
+
+      <label for="description-creation">Décris ton idée</label>
+      <textarea id="description-creation"
+                name="Description"
+                rows="5"
+                placeholder="Explique ce que tu aimerais..."
+                required></textarea>
+
+      <button type="submit" class="donation-button">
+        ✉️ Envoyer ma demande
+      </button>
+    </form>
   </div>
 </section>
 <footer id="apropos">
