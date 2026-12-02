@@ -800,6 +800,35 @@ footer {
 </article>
 
 <article class="extra-card">
+  <span class="tag">Outil scolaire</span>
+  <h3>🔄 Convertisseur AK</h3>
+  <p>
+    Convertis facilement les longueurs, les masses,
+    les vitesses, les températures et les angles.
+  </p>
+
+  <button class="small-link" onclick="copierConvertisseur()">
+    📋 Copier le script
+  </button>
+
+  <p id="convertisseur-copy-message"></p>
+
+  <details style="margin-top:15px;">
+    <summary style="cursor:pointer; font-weight:600;">
+      Comment l'installer sur NumWorks ?
+    </summary>
+
+    <ol style="line-height:1.8; padding-left:20px;">
+      <li>Clique sur « Copier le script ».</li>
+      <li>Ouvre l'éditeur Python NumWorks.</li>
+      <li>Crée un nouveau script.</li>
+      <li>Colle le code dans l'éditeur.</li>
+      <li>Enregistre et lance le script.</li>
+    </ol>
+  </details>
+</article>
+
+<article class="extra-card">
   <span class="tag">Nouveau projet</span>
   <h3>🤖 AK Mini IA</h3>
   <p>
@@ -1000,6 +1029,23 @@ async function copierPhoto() {
     message.textContent = "La copie a échoué. Réessaie depuis le site publié.";
   }
 }
+
+async function copierConvertisseur() {
+  const message = document.getElementById("convertisseur-copy-message");
+
+  try {
+    const reponse = await fetch("convertisseur-ak.py");
+    const code = await reponse.text();
+
+    await navigator.clipboard.writeText(code);
+
+    message.textContent = "Convertisseur AK copié ! Colle-le dans Python sur NumWorks.";
+  } catch (erreur) {
+    message.textContent = "La copie a échoué. Réessaie depuis le site publié.";
+  }
+}
+
 </script>
+</article>
 </body>
 </html>
